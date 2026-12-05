@@ -1,13 +1,15 @@
 #!/usr/bin/env bash
 # AI Deploy Suite — 一条命令体验：官方原版安装 + 增强层叠加
-# 用法: bash experience.sh <dsh|jiuwen>
+# 用法: bash experience.sh <dsh|jiuwen|soduwork>
 set -u -o pipefail
 
 TARGET="${1:-}"
-if [ "$TARGET" != "dsh" ] && [ "$TARGET" != "jiuwen" ]; then
-  echo "用法: bash experience.sh <dsh|jiuwen>"
-  echo "  dsh    = DeepSeek Harness（官方原版安装）"
-  echo "  jiuwen = Jiuwen Swarm / 九问（官方原版安装）"
+if [ "$TARGET" != "dsh" ] && [ "$TARGET" != "jiuwen" ] && [ "$TARGET" != "soduwork" ]; then
+  echo "用法: bash experience.sh <dsh|jiuwen|soduwork>"
+  echo "  dsh      = DeepSeek Harness（官方原版安装）"
+  echo "  jiuwen   = Jiuwen Swarm / 九问（官方原版安装）"
+  echo "  soduwork = SoduWork（官方原版安装；管理员口令经 stdin 传入，"
+  echo "             如: printf '你的口令\\n' | bash experience.sh soduwork）"
   exit 1
 fi
 

@@ -10,6 +10,7 @@ git clone https://github.com/tanbopiao/ai-deploy-suite.git
 cd ai-deploy-suite
 bash experience.sh dsh      # 体验 DeepSeek Harness（官方原版）
 bash experience.sh jiuwen   # 体验 Jiuwen Swarm / 九问（官方原版）
+bash experience.sh soduwork # 体验 SoduWork（官方原版；口令经 stdin 传入）
 ```
 
 体验动线：环境探测 → 官方源安装原版 → 安全基线体检（只读）→ 部署验收。
@@ -18,7 +19,7 @@ bash experience.sh jiuwen   # 体验 Jiuwen Swarm / 九问（官方原版）
 
 | 层 | 内容 | 说明 |
 | --- | --- | --- |
-| 基础层 | DSH / 九问 官方原版 | 从官方源安装，本仓库不转载、不修改其代码 |
+| 基础层 | DSH / 九问 / SoduWork 官方原版 | 从官方源安装，本仓库不转载、不修改其代码 |
 | 增强层 | 装后守护 | 部署后自动巡检、分级报警（见 [deploykit-guardian](https://github.com/tanbopiao/deploykit-guardian)） |
 | 增强层 | 安全基线 | HTTPS/访问控制/限频/审计/备份清单 + 只读体检脚本 |
 | 增强层 | 模型网关（演示版） | 多源模型池 + 故障切换的演示配置，限量开放 |
@@ -35,6 +36,8 @@ bash experience.sh jiuwen   # 体验 Jiuwen Swarm / 九问（官方原版）
   由官方源安装，商标与版权归其权利人所有。
 - **Jiuwen Swarm（九问）** — https://github.com/openJiuwen-ai/jiuwenswarm （Apache License 2.0），
   由官方源安装，商标与版权归其权利人所有。
+- **SoduWork** — https://github.com/mdiri-ai/SoduWork （MIT License），
+  由官方源克隆安装，商标与版权归其权利人所有。
 
 详见 [NOTICE.md](NOTICE.md)。本仓库的部署脚本、增强层与文档为原创内容，
 采用 MIT 许可证发布（见 [LICENSE](LICENSE)）。
@@ -45,6 +48,7 @@ bash experience.sh jiuwen   # 体验 Jiuwen Swarm / 九问（官方原版）
 experience.sh          # 一条命令体验动线
 targets/dsh/           # DSH 官方原版部署三件套（探测/安装/验收）
 targets/jiuwen/        # 九问官方原版部署三件套
+targets/soduwork/      # SoduWork 官方原版部署三件套
 enhancements/          # 增强层：网关演示、场景模板样板
 security-baseline/     # 安全基线清单 + 只读体检脚本
 NOTICE.md              # 第三方项目声明与许可归属
