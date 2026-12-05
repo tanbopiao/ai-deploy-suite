@@ -1,0 +1,3 @@
+deploy-log.txt
+*.log
+logs/
