@@ -3,6 +3,8 @@
 把主流开源 AI 应用（官方原版）与一套部署增强层组合成**一条命令的体验动线**：
 clone 下来跑一遍，就能亲眼看到「基础可用 + 增强在跑」。
 
+官网主页：<https://www.huodouai.com> ｜ [产品服务](https://www.huodouai.com/services.html) ｜ [工程案例](https://www.huodouai.com/cases/)
+
 ## 快速开始
 
 ```bash

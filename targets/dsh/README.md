@@ -35,3 +35,9 @@ bash verify.sh
 - DeepSeek Harness 采用 MIT 开源许可证，允许使用、修改与商用。
 - 本部署包由独立技术团队提供，与 DeepSeek 官方无隶属或合作关系。
 - 交付物保留原软件版权与许可声明；不涉及任何闭源付费功能的绕过。
+
+## 了解更多
+
+- 官网主页：<https://www.huodouai.com>
+- 产品服务（部署服务一览）：<https://www.huodouai.com/services.html>
+- 工程案例：<https://www.huodouai.com/cases/>
