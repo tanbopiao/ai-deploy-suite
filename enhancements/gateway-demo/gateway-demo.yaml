@@ -1,0 +1,20 @@
+# 模型网关演示配置（演示版：2 源、限量、无计费）
+gateway:
+  strategy: priority-failover     # 主备切换
+  fail_threshold: 3               # 连续失败 3 次切换
+  cooldown_seconds: 60            # 切换冷却
+  daily_call_limit: 1000          # 演示版单日调用上限
+sources:
+  - name: primary
+    base_url: https://api.example-primary.com/v1
+    api_key_env: YOUR_API_KEY_PRIMARY   # 从环境变量读取，不落盘
+    model: your-model-name
+    priority: 1
+  - name: backup
+    base_url: https://api.example-backup.com/v1
+    api_key_env: YOUR_API_KEY_BACKUP
+    model: your-model-name
+    priority: 2
+routing:
+  on_failover: switch_and_retry   # 切换后自动重试一次
+  on_recovery: switch_back        # 主源恢复后自动切回
