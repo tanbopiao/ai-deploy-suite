@@ -39,11 +39,19 @@ log "[0/5] 环境探测"
 "$(dirname "$0")/precheck.sh" || { log "环境探测未通过，停止"; exit 1; }
 
 # 步骤 1：获取源码
+# 实战验证记录对应 2026-12-05 主干 commit 405c26c；可用 SODUWORK_REF 指定分支/标签/提交
 if [ -d "$DIR/.git" ] || [ "$SKIP_CLONE" -eq 1 ]; then
   log "[1/5] 源码已存在（$DIR），跳过克隆（断点续装）"
 else
   log "[1/5] 克隆 $REPO -> $DIR"
   git clone --depth 1 "$REPO" "$DIR" || { log "克隆失败"; exit 1; }
+fi
+if [ -n "${SODUWORK_REF:-}" ] && [ -d "$DIR/.git" ]; then
+  log "[1/5] 切换到指定版本 $SODUWORK_REF"
+  git -C "$DIR" fetch --depth 1 origin "$SODUWORK_REF" && git -C "$DIR" checkout FETCH_HEAD || { log "版本切换失败"; exit 1; }
+fi
+if [ -d "$DIR/.git" ]; then
+  log "[1/5] 当前源码版本: $(git -C "$DIR" rev-parse --short HEAD 2>/dev/null || echo '未知')"
 fi
 
 # 步骤 2-4：官方四步启动（venv -> 服务端依赖 -> 管理页依赖 -> 构建）

@@ -17,7 +17,9 @@ if ! bash "$DIR/precheck.sh" | tee -a "$LOG"; then
 fi
 
 # 1. 安装 SDK（幂等）
-log "步骤 1/4 安装 openjiuwen（pip）"
+# 默认固定到实战验证过的版本（2026-12-05 实跑记录）；可用 JIUWEN_VERSION 环境变量覆盖
+JIUWEN_VERSION="${JIUWEN_VERSION:-0.1.22}"
+log "步骤 1/4 安装 openjiuwen（pip，固定版本 ${JIUWEN_VERSION}）"
 if python3 -c "import openjiuwen" >/dev/null 2>&1; then
   log "已检测到 openjiuwen $(python3 -m pip show openjiuwen 2>/dev/null | awk '/^Version/{print $2}')，跳过安装"
 else
@@ -26,7 +28,7 @@ else
     log "当前 Python 缺 pip，尝试 ensurepip 补装"
     python3 -m ensurepip --upgrade >> "$LOG" 2>&1 || { log "ensurepip 补装失败，详见 $LOG"; exit 1; }
   fi
-  python3 -m pip install openjiuwen >> "$LOG" 2>&1 || { log "pip 安装失败，详见 $LOG"; exit 1; }
+  python3 -m pip install "openjiuwen==${JIUWEN_VERSION}" >> "$LOG" 2>&1 || { log "pip 安装失败，详见 $LOG"; exit 1; }
   log "安装完成: openjiuwen $(python3 -m pip show openjiuwen 2>/dev/null | awk '/^Version/{print $2}')"
 fi
 

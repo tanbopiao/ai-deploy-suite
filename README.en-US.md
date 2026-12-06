@@ -29,7 +29,14 @@ simulations):
 
 - **DSH 0.2.2-rc.5**: precheck → install → security baseline → acceptance, all PASS;
 - **Jiuwen Swarm 0.1.22**: SDK install + smoke check passed;
-- **SoduWork**: full pipeline green — precheck → deploy → baseline 0 FAIL → acceptance 5/5.
+- **SoduWork (mainline commit `405c26c`, 2026-12-05)**: full pipeline green — precheck → deploy → baseline 0 FAIL → acceptance 5/5.
+
+These records correspond to the pinned versions above; the deploy scripts
+default to the tested versions (overridable via the `DSH_VERSION` /
+`JIUWEN_VERSION` / `SODUWORK_REF` environment variables), so breaking changes
+in newer upstream releases do not affect reproduction from this repo.
+Re-checked on 2026-12-06: DSH (npm latest) and Jiuwen Swarm (PyPI latest) are
+still at the tested versions, so the records remain reproducible as-is.
 
 The full post-deploy guardian and deploy pipeline live in
 [deploykit-guardian](https://github.com/tanbopiao/deploykit-guardian).

@@ -25,7 +25,9 @@ bash experience.sh soduwork # 体验 SoduWork（官方原版；口令经 stdin �
 
 - **DSH 0.2.2-rc.5**：探测 → 安装 → 安全基线 → 验收，全部 PASS；
 - **九问 0.1.22**：SDK 安装 + 冒烟通过；
-- **SoduWork**：全链路绿灯——探测 → 部署 → 基线 0 FAIL → 验收 5/5。
+- **SoduWork（主干 commit `405c26c`，2026-12-05）**：全链路绿灯——探测 → 部署 → 基线 0 FAIL → 验收 5/5。
+
+以上记录对应标注版本；各部署脚本已默认固定到实测版本（可用 `DSH_VERSION` / `JIUWEN_VERSION` / `SODUWORK_REF` 环境变量覆盖），上游新版本有破坏性变更也不影响按本仓库复现。2026-12-06 复核：DSH（npm latest）与九问（PyPI latest）仍为上述实测版本，记录可原样复现。
 
 装后守护与部署流水线的完整能力见
 [deploykit-guardian](https://github.com/tanbopiao/deploykit-guardian)。

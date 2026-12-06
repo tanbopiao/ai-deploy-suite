@@ -17,14 +17,16 @@ if ! bash "$DIR/precheck.sh" | tee -a "$LOG"; then
 fi
 
 # 1. 安装 DSH（幂等）
-log "步骤 1/4 安装 DeepSeek Harness（npm 全局）"
+# 默认固定到实战验证过的版本（2026-12-05 端到端实跑记录）；可用 DSH_VERSION 环境变量覆盖
+DSH_VERSION="${DSH_VERSION:-0.2.2-rc.5}"
+log "步骤 1/4 安装 DeepSeek Harness（npm 全局，固定版本 ${DSH_VERSION}）"
 if command -v dsh >/dev/null 2>&1; then
   log "已检测到 dsh $(dsh --version 2>/dev/null || echo '未知版本')，跳过安装"
 else
-  # 优先官方源 + latest 标签（当前最新版为预发布号，裸安装会因 semver 预发布排除规则报 notarget）
-  if ! npm install -g @deepseek-ai/dsh@latest --registry=https://registry.npmjs.org/ >> "$LOG" 2>&1; then
+  # 优先官方源 + 显式版本号（DSH 最新版为预发布号，裸装 @dsh 会因 semver 预发布排除规则报 notarget）
+  if ! npm install -g "@deepseek-ai/dsh@${DSH_VERSION}" --registry=https://registry.npmjs.org/ >> "$LOG" 2>&1; then
     log "官方源安装未成功，回退默认源重试"
-    npm install -g @deepseek-ai/dsh@latest >> "$LOG" 2>&1 || { log "npm 安装失败，详见 $LOG"; exit 1; }
+    npm install -g "@deepseek-ai/dsh@${DSH_VERSION}" >> "$LOG" 2>&1 || { log "npm 安装失败，详见 $LOG"; exit 1; }
   fi
   log "安装完成: dsh $(dsh --version 2>/dev/null || echo '已安装')"
 fi
