@@ -1,5 +1,7 @@
 # AI Deploy Suite — 开源 AI 应用一键体验包
 
+**简体中文** · [English](README.en-US.md)
+
 把主流开源 AI 应用（官方原版）与一套部署增强层组合成**一条命令的体验动线**：
 clone 下来跑一遍，就能亲眼看到「基础可用 + 增强在跑」。
 
@@ -16,6 +18,17 @@ bash experience.sh soduwork # 体验 SoduWork（官方原版；口令经 stdin �
 ```
 
 体验动线：环境探测 → 官方源安装原版 → 安全基线体检（只读）→ 部署验收。
+
+## 实战验证
+
+三个目标均已于 2026-12-05 端到端实跑通过（真实运行记录，非演示）：
+
+- **DSH 0.2.2-rc.5**：探测 → 安装 → 安全基线 → 验收，全部 PASS；
+- **九问 0.1.22**：SDK 安装 + 冒烟通过；
+- **SoduWork**：全链路绿灯——探测 → 部署 → 基线 0 FAIL → 验收 5/5。
+
+装后守护与部署流水线的完整能力见
+[deploykit-guardian](https://github.com/tanbopiao/deploykit-guardian)。
 
 ## 你会得到什么
 
