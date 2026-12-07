@@ -70,3 +70,10 @@ enhancements/          # 增强层：网关演示、场景模板样板
 security-baseline/     # 安全基线清单 + 只读体检脚本
 NOTICE.md              # 第三方项目声明与许可归属
 ```
+
+<!-- PORTAL:START (auto portal links, do not remove) -->
+
+---
+
+<p align="center">🧩 <a href="https://www.modelscope.cn/profile/zongyuanroot">魔搭 · ModelScope 作品页</a></p>
+<!-- PORTAL:END -->
