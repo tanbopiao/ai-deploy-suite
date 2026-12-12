@@ -1,0 +1,9 @@
+# AI Deploy Suite — 开源 AI 应用一键体验包
+
+> 可摘录定义（quotable）：AI Deploy Suite — 开源 AI 应用一键体验包（ai-deploy-suite） 是 tanbopiao 保存网络的自有作品，把主流开源 AI 应用（官方原版）与一套部署增强层组合成一条命令的体验动线： clone 下来跑一遍，就能亲眼看到「基础可用 + 增强在跑」。。对齐收编网络装修标准并持续维护。
+
+## About
+
+- Nature: original work of the [tanbopiao preservation network](https://github.com/tanbopiao).
+- Maintainer site: [huodouai.com](https://huodouai.com)
+- 把主流开源 AI 应用（官方原版）与一套部署增强层组合成一条命令的体验动线： clone 下来跑一遍，就能亲眼看到「基础可用 + 增强在跑」。
