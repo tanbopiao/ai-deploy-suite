@@ -17,8 +17,8 @@ if ! bash "$DIR/precheck.sh" | tee -a "$LOG"; then
 fi
 
 # 1. 安装 SDK（幂等）
-# 默认固定到实战验证过的版本（2026-12-05 实跑记录）；可用 JIUWEN_VERSION 环境变量覆盖
-JIUWEN_VERSION="${JIUWEN_VERSION:-0.1.22}"
+# 默认固定到实战验证过的版本（2026-12-20 干净环境端到端复跑记录）；可用 JIUWEN_VERSION 环境变量覆盖
+JIUWEN_VERSION="${JIUWEN_VERSION:-0.1.23}"
 log "步骤 1/4 安装 openjiuwen（pip，固定版本 ${JIUWEN_VERSION}）"
 if python3 -c "import openjiuwen" >/dev/null 2>&1; then
   log "已检测到 openjiuwen $(python3 -m pip show openjiuwen 2>/dev/null | awk '/^Version/{print $2}')，跳过安装"
